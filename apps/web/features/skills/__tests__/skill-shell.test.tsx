@@ -10,10 +10,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SkillShell } from "../components/skill-shell";
 
 const categories: ListResponse<SkillCategoryDto> = {
-  items: [
-    { id: "cat_review", name: "审查", slug: "review", sortOrder: 10 },
-    { id: "cat_requirement", name: "需求", slug: "requirement", sortOrder: 20 }
-  ]
+  items: [{ id: "cat_review", name: "审查", slug: "review", sortOrder: 10 }]
 };
 
 const details: SkillDetailDto[] = [
@@ -21,44 +18,21 @@ const details: SkillDetailDto[] = [
     id: "skill_project_review",
     name: "项目审查",
     slug: "project-review",
-    summary: "按固定链路辅助分析项目改动风险。",
+    summary: "辅助 Codex 重点审查当前项目的未提交代码和暂存代码。",
     category: categories.items[0]!,
     status: "ready",
-    version: "1.2.0",
-    source: "seed",
-    updatedAt: "2026-06-12T09:41:00.000Z",
-    usageScenarios: ["代码变更需要全面审查"],
-    outputSummary: ["变更概览"],
-    notes: ["确保上下文信息完整"],
+    version: "1.3.0",
+    source: "manual",
+    updatedAt: "2026-06-30T00:00:00.000Z",
+    usageScenarios: ["提交代码前需要审查当前工作区的未提交代码"],
+    outputSummary: ["结论摘要", "风险和验证点"],
+    notes: ["默认只审查，不自动修改文件"],
     workflowSteps: [
       {
         id: "step-review",
         sortOrder: 1,
-        title: "收集上下文",
-        description: "理解变更范围与背景信息"
-      }
-    ],
-    sections: []
-  },
-  {
-    id: "skill_requirement_breakdown",
-    name: "需求拆解",
-    slug: "requirement-breakdown",
-    summary: "把模糊需求拆成可执行任务。",
-    category: categories.items[1]!,
-    status: "draft",
-    version: "0.9.1",
-    source: "seed",
-    updatedAt: "2026-06-09T14:18:00.000Z",
-    usageScenarios: ["需求描述较大或不够清晰"],
-    outputSummary: ["MVP 范围"],
-    notes: ["先确认用户价值"],
-    workflowSteps: [
-      {
-        id: "step-requirement",
-        sortOrder: 1,
-        title: "澄清目标",
-        description: "确认使用场景和成功标准"
+        title: "审查未提交代码",
+        description: "通过 git diff 聚焦未提交代码和暂存代码"
       }
     ],
     sections: []
@@ -71,24 +45,13 @@ describe("SkillShell", () => {
     mockFetch();
   });
 
-  it("loads skills from the API and updates the readonly preview when a row is selected", async () => {
+  it("loads the local project-review skill from the API", async () => {
     render(<SkillShell />);
 
     expect(await screen.findByText("项目审查")).toBeInTheDocument();
-    expect(screen.getByText("需求拆解")).toBeInTheDocument();
 
     const preview = screen.getByTestId("skill-preview");
     expect(within(preview).getByRole("heading", { name: "项目审查" })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /选择技能 需求拆解/ }));
-
-    await waitFor(() => {
-      expect(
-        within(screen.getByTestId("skill-preview")).getByRole("heading", {
-          name: "需求拆解"
-        })
-      ).toBeInTheDocument();
-    });
   });
 
   it("requests filtered data when keyword and category change", async () => {
@@ -102,7 +65,7 @@ describe("SkillShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "审查" }));
 
     await waitFor(() => {
-      expect(screen.queryByText("需求拆解")).not.toBeInTheDocument();
+      expect(screen.getByText("项目审查")).toBeInTheDocument();
     });
 
     expect(fetchMock).toHaveBeenCalledWith(

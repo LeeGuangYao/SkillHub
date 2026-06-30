@@ -1,6 +1,6 @@
 "use client";
 
-import { Info, ListChecks } from "lucide-react";
+import { ListChecks } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -83,10 +83,6 @@ function SkillShellContent() {
           <div>
             <h1 className="skill-title">技能管理</h1>
             <p className="skill-subtitle">管理个人沉淀的 Codex 工作流说明</p>
-          </div>
-          <div className="skill-source-note">
-            <Info size={18} aria-hidden="true" />
-            <span>当前为开发示例数据，接入真实创建能力前需清空</span>
           </div>
         </header>
 

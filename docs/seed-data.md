@@ -1,40 +1,42 @@
-# Skill Hub Seed Data
+# Skill Hub Local Skill Data
 
-第一版使用后端 seed 数据支撑开发和演示。前端不能复制 seed 内容，只能通过接口读取。
-
-当前 seed 技能：
+当前 Skill Hub 只展示本机真实 skill：
 
 - 项目审查：`project-review`
-- 需求拆解：`requirement-breakdown`
-- 缺陷排查：`bug-analysis`
-- 发布总结：`release-summary`
 
-所有 seed 技能都带有：
+真实 skill 源码位置：
+
+```text
+skills/project-review
+```
+
+本机 Codex 安装位置：
+
+```text
+~/.codex/skills/project-review
+```
+
+后端接口仍然负责向前端返回列表和详情，前端不能硬编码展示内容。
+
+当前返回数据带有：
 
 ```json
 {
-  "source": "seed"
+  "source": "manual"
 }
 ```
 
-## 创建 seed
+## 开发接口
 
-启动 API 后执行：
+开发接口保留用于本地调试：
 
 ```bash
 curl -X POST http://127.0.0.1:3001/api/dev/seed
-```
-
-## 清空 seed
-
-```bash
 curl -X DELETE http://127.0.0.1:3001/api/dev/seed
 ```
 
-清空后：
+说明：
 
-- `GET /api/skills` 返回空列表。
-- `/skills` 显示空状态。
-- 后续接入真实创建能力前，应先清空开发 seed，避免示例数据混入真实数据。
-
-开发接口在 `NODE_ENV=production` 下不可用。
+- `POST /api/dev/seed` 恢复当前本地 skill 展示数据。
+- `DELETE /api/dev/seed` 清空当前本地 skill 展示数据，用于验证空状态。
+- 开发接口在 `NODE_ENV=production` 下不可用。

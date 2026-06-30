@@ -12,17 +12,12 @@ describe("SkillsService", () => {
     service = new SkillsService(store);
   });
 
-  it("returns the four development seed skills from the backend store", () => {
+  it("returns the local project-review skill from the backend store", () => {
     const result = service.findAll({});
 
-    expect(result.items).toHaveLength(4);
-    expect(result.items.map((skill) => skill.name)).toEqual([
-      "项目审查",
-      "需求拆解",
-      "缺陷排查",
-      "发布总结"
-    ]);
-    expect(result.items.every((skill) => skill.source === "seed")).toBe(true);
+    expect(result.items).toHaveLength(1);
+    expect(result.items.map((skill) => skill.name)).toEqual(["项目审查"]);
+    expect(result.items.every((skill) => skill.source === "manual")).toBe(true);
   });
 
   it("filters skills by keyword and category slug", () => {

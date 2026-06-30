@@ -1,8 +1,8 @@
-# 项目审查示例内容规格（本地真实 Skill 同源版）
+# 项目审查内容规格（本地真实 Skill 同源版）
 
 ## 定位
 
-`project-review` 是 Skill Hub 第一版中的核心示例 skill，同时也是一个真实可安装到本机 Codex 的 skill。
+`project-review` 是 Skill Hub 第一版中的核心 skill，同时也是一个真实可安装到本机 Codex 的 skill。
 
 两层边界必须分清：
 
@@ -11,7 +11,7 @@
 
 Skill Hub 页面上可以展示它的说明，但不能提供“运行”“编辑”“导出”“安装”“连接 GitHub”“连接 MCP”等按钮。
 
-## 示例技能名称
+## 技能名称
 
 中文名：
 
@@ -146,15 +146,11 @@ project-review 检查未提交改动
 - 没有证据不下结论，区分事实、推论和猜测。
 - Skill Hub 只做只读展示，不提供真实执行入口。
 
-## Seed 数据清理要求
+## 数据来源要求
 
-该示例只用于开发和演示。后续当系统支持用户真实创建 skill 时，应清空 seed 数据或迁移为用户确认后的真实数据。
+Skill Hub 展示内容必须与本机真实 `project-review` skill 保持一致。
 
-推荐后端提供：
-
-```text
-POST /api/dev/seed
-DELETE /api/dev/seed
-```
-
-并且只允许在开发环境使用。
+- 真实 skill 源码位于 `skills/project-review`。
+- 本机 Codex 使用目录为 `~/.codex/skills/project-review`。
+- 后端当前只返回这一条真实 skill 展示数据。
+- 不再保留其他模拟 skill。

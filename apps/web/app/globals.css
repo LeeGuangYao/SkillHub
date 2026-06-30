@@ -124,19 +124,6 @@ a {
   font-size: 15px;
 }
 
-.skill-source-note {
-  display: flex;
-  max-width: 470px;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.72);
-  padding: 10px 14px;
-  color: #344054;
-  font-size: 14px;
-}
-
 .skill-toolbar {
   display: flex;
   align-items: center;

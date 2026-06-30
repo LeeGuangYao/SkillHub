@@ -7,7 +7,7 @@ test("打开技能列表，搜索项目审查并进入详情页", async ({ page 
   await expect(page.getByText("项目审查").first()).toBeVisible();
 
   await page.getByPlaceholder("搜索技能").fill("审查");
-  await expect(page.getByText("需求拆解")).toHaveCount(0);
+  await expect(page.getByText("项目审查").first()).toBeVisible();
 
   await page.getByRole("button", { name: /选择技能 项目审查/ }).click();
   await page.getByRole("link", { name: /查看详情/ }).click();
