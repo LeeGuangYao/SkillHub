@@ -36,9 +36,16 @@ describe("SkillsService", () => {
     const detail = service.findOne("project-review");
 
     expect(detail.name).toBe("项目审查");
+    expect(detail.summary).toContain("未提交代码");
     expect(detail.usageScenarios.length).toBeGreaterThan(0);
     expect(detail.workflowSteps.length).toBeGreaterThan(0);
+    expect(detail.workflowSteps.map((step) => step.title)).toContain(
+      "审查未提交代码"
+    );
     expect(detail.sections.length).toBeGreaterThan(0);
+    expect(
+      detail.sections.some((section) => section.content.includes("@project-review"))
+    ).toBe(true);
   });
 
   it("shows an empty list after seed data is cleared", () => {

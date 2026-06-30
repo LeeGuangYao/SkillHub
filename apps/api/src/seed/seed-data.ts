@@ -39,60 +39,69 @@ export const seedSkills: SkillDetailDto[] = [
     id: "skill_project_review",
     name: "项目审查",
     slug: "project-review",
-    summary: "对项目或变更进行全面审查，识别风险、质量问题与改进机会，输出结构化结论与建议。",
+    summary: "辅助 Codex 重点审查当前项目的未提交代码和暂存代码，输出影响范围、风险、建议和验证点。",
     category: reviewCategory,
     status: "ready",
-    version: "1.2.0",
+    version: "1.3.0",
     source: "seed",
-    updatedAt: "2026-06-12T09:41:00.000Z",
+    updatedAt: "2026-06-29T09:41:00.000Z",
     usageScenarios: [
-      "代码变更需要全面审查",
-      "发布前质量与风险把控",
-      "架构或模块级别的变更分析",
-      "团队内技术决策的依据补充"
+      "提交代码前需要审查当前工作区的未提交代码",
+      "想用 @project-review 检查当前项目未提交代码",
+      "需要确认新增交互、接口、状态或渲染逻辑是否影响原行为",
+      "需要整理风险、建议和验证点，方便人工确认"
     ],
     outputSummary: [
-      "变更概览",
-      "问题清单（按严重度分类）",
-      "风险与影响分析",
-      "改进建议与行动项",
-      "总体结论"
+      "结论摘要",
+      "高风险问题",
+      "中低风险问题",
+      "影响范围",
+      "对原逻辑的影响",
+      "兼容性风险",
+      "建议和验证点"
     ],
     notes: [
-      "确保上下文信息完整以获得准确评估",
-      "结合团队规范与项目实际情况判断",
-      "重大风险需人工复核与确认"
+      "默认只审查，不自动修改文件",
+      "审查重点是当前工作区的未提交代码和暂存代码",
+      "不能声称测试通过，除非真实运行并看到结果",
+      "重大产品逻辑和业务规则仍需人工确认"
     ],
     workflowSteps: [
       {
         id: "project-review-step-1",
         sortOrder: 1,
-        title: "收集上下文",
-        description: "理解变更范围、业务背景、相关模块和预期结果。"
+        title: "读取项目背景",
+        description: "读取 AGENTS.md、README 和项目要求的相关文档，先明确项目边界和本地规则。"
       },
       {
         id: "project-review-step-2",
         sortOrder: 2,
-        title: "静态检查",
-        description: "检查代码质量、规范一致性、边界处理和潜在缺陷。"
+        title: "审查未提交代码",
+        description: "通过 git status、git diff --stat、git diff 和 git diff --cached 聚焦未提交代码和暂存代码。"
       },
       {
         id: "project-review-step-3",
         sortOrder: 3,
-        title: "风险评估",
-        description: "分析安全、性能、兼容性、可维护性和回归风险。"
+        title: "识别交互链路",
+        description: "检查点击、输入、筛选、提交、跳转、异步请求、状态更新和渲染条件。"
       },
       {
         id: "project-review-step-4",
         sortOrder: 4,
         title: "影响分析",
-        description: "梳理依赖关系、数据流、接口契约和用户可见影响。"
+        description: "按页面、组件、接口、状态、样式、共享函数和数据结构总结影响范围。"
       },
       {
         id: "project-review-step-5",
         sortOrder: 5,
-        title: "结论输出",
-        description: "给出审查结论、优先级和建议行动项。"
+        title: "风险检查",
+        description: "检查原逻辑回归、空引用、运行时报错、兼容性、样式溢出和验证缺口。"
+      },
+      {
+        id: "project-review-step-6",
+        sortOrder: 6,
+        title: "输出结论",
+        description: "按严重程度输出风险、建议、验证点和需要人工确认的问题。"
       }
     ],
     sections: [
@@ -100,19 +109,43 @@ export const seedSkills: SkillDetailDto[] = [
         id: "project-review-section-overview",
         sortOrder: 1,
         title: "概览",
-        content: "项目审查用于在提交、合并或发布前系统性检查变更质量，帮助识别可能影响稳定性、可维护性和用户体验的问题。"
+        content: "项目审查用于辅助 Codex 按固定链路重点审查当前项目的未提交代码和暂存代码。Skill Hub 第一版只展示该 workflow 的说明；真实可用的 skill 位于本机 Codex skills 目录。"
+      },
+      {
+        id: "project-review-section-trigger",
+        sortOrder: 2,
+        title: "本地触发方式",
+        content: "安装到本机后，推荐使用：@project-review 检查当前项目未提交代码。也可以输入 project-review 检查未提交改动，或使用 project-review 做项目审查。"
+      },
+      {
+        id: "project-review-section-workflow",
+        sortOrder: 3,
+        title: "工作流程",
+        content: "先读取项目背景，再通过 git status、git diff --stat、git diff 和 git diff --cached 审查未提交代码和暂存代码，随后识别交互链路、总结影响范围、检查原逻辑影响、空引用、运行时报错和兼容性风险。"
+      },
+      {
+        id: "project-review-section-output",
+        sortOrder: 4,
+        title: "输出结构",
+        content: "输出包含结论摘要、高风险问题、中低风险问题、影响范围、对原逻辑的影响、兼容性风险、建议、验证点和需要人工确认的问题。"
       },
       {
         id: "project-review-section-focus",
-        sortOrder: 2,
+        sortOrder: 5,
         title: "检查重点",
-        content: "重点关注变更范围是否清晰、接口契约是否稳定、错误状态是否覆盖、测试是否能证明关键路径，以及是否引入超出当前目标的能力。"
+        content: "重点关注未提交代码是否影响页面、组件、接口、状态和样式；共享函数或公共组件是否改变原逻辑；可选字段、空数组、缺失字段、空引用、异步副作用、路径大小写和响应式布局是否有风险。"
+      },
+      {
+        id: "project-review-section-notes",
+        sortOrder: 6,
+        title: "注意事项",
+        content: "默认只审查，不自动修改文件。用户明确要求修复后，Codex 才进入修改流程。没有运行测试就不能声称测试通过，没有证据不下结论。"
       },
       {
         id: "project-review-section-roadmap",
-        sortOrder: 3,
+        sortOrder: 7,
         title: "后续计划",
-        content: "后续可以扩展为真实审查辅助分析，但第一版只作为只读技能说明展示，不执行审查任务。"
+        content: "后续可以考虑从真实 skill 自动同步展示内容，但第一版采用人工同步：先维护本机真实 skill，再同步 Skill Hub seed 示例说明。"
       }
     ]
   },
