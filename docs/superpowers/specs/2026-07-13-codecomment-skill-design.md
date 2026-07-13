@@ -1,8 +1,8 @@
-# Code Comment Skill 设计
+# codeComment Skill 设计
 
 ## 目标
 
-新增真实 Codex skill `code-comment`，用于检查本次新增和修改的代码，并在不改变业务逻辑、运行结果、接口、执行顺序和代码结构的前提下补充必要注释。该 skill 同步作为 Skill Hub 的只读展示数据，并按本机已工作的 `@requirement` 注册方式安装，使 Codex 桌面端可以通过 `@code-comment` 选择。
+新增真实 Codex skill `codecomment`，用于检查本次新增和修改的代码，并在不改变业务逻辑、运行结果、接口、执行顺序和代码结构的前提下补充必要注释。该 skill 同步作为 Skill Hub 的只读展示数据，并按本机已工作的 `@requirement` 注册方式安装；内部名称保持 Skill 规范要求的小写格式，Codex 桌面端通过 UI 名称 `codeComment` 提供 `@codeComment` Mention。
 
 ## 已确认依据
 
@@ -10,7 +10,7 @@
 - `requirement` 的 `SKILL.md` description 同时声明 `@requirement` 和 `$requirement`。
 - `requirement` 的 `agents/openai.yaml` 默认提示明确包含 `@requirement`，并设置 `allow_implicit_invocation: false`。
 - 当前本机 Codex CLI 版本为 `0.144.1`，`mentions_v2` 功能处于 `stable true`，用户已确认 `@requirement` 可以在 Codex 中使用。
-- `~/.codex/skills/code-comment` 当前不存在，因此 `@code-comment` 尚未出现在 Mention 列表中。
+- `~/.codex/skills/codecomment` 当前不存在，因此 `@codeComment` 尚未出现在 Mention 列表中。
 
 ## 方案选择
 
@@ -28,7 +28,7 @@
 ### 文件结构
 
 ```text
-skills/code-comment/
+skills/codecomment/
   SKILL.md
   agents/
     openai.yaml
@@ -36,14 +36,14 @@ skills/code-comment/
 
 `SKILL.md` 使用合法 frontmatter：
 
-- `name: code-comment`
-- `description` 只覆盖用户显式使用 `@code-comment` 或 `$code-comment`，并包含“检查本次新增和修改代码、补充必要注释、不改变现有行为”等触发条件。
+- `name: codecomment`
+- `description` 只覆盖用户显式使用 `@codeComment` 或 `$codecomment`，并包含“检查本次新增和修改代码、补充必要注释、不改变现有行为”等触发条件。
 
 `agents/openai.yaml` 与 `requirement` 保持同一结构：
 
-- `display_name: Code Comment`
+- `display_name: codeComment`
 - 中文 `short_description`
-- `default_prompt` 同时说明 `$code-comment` 和 `@code-comment`
+- `default_prompt` 同时说明 `$codecomment` 和 `@codeComment`
 - `allow_implicit_invocation: false`
 
 ### 检查范围
@@ -89,9 +89,9 @@ skill 完成修改后固定输出：
 后端 `apps/api/src/seed/seed-data.ts` 新增：
 
 - 分类：`规范`，slug 为 `standard`。
-- skill：`代码注释`，slug 为 `code-comment`，版本 `1.0.0`，来源 `manual`。
+- skill：`代码注释`，slug 为 `codecomment`，版本 `1.0.0`，来源 `manual`。
 - 适用场景、工作步骤、输出结构、注意事项和详情 sections 与真实 `SKILL.md` 的核心规则保持一致。
-- 本地触发方式明确展示 `@code-comment`，同时保留 `$code-comment`。
+- 本地触发方式明确展示 `@codeComment`，同时保留 `$codecomment`。
 
 现有 `/skills` 和 `/skills/[skillId]` 使用通用 DTO 和后端接口，不需要新增前端业务组件。新增分类和 skill 后，列表、搜索、分类筛选、右侧预览和详情页会自动展示。
 
@@ -100,7 +100,7 @@ skill 完成修改后固定输出：
 仓库源文件完成并通过校验后，复制到：
 
 ```text
-~/.codex/skills/code-comment
+~/.codex/skills/codecomment
 ```
 
 安装方式与 `requirement` 一致，目标目录是实体副本。安装后比较以下文件，确保仓库与本机内容一致：
@@ -110,33 +110,33 @@ SKILL.md
 agents/openai.yaml
 ```
 
-Codex 应自动检测 Skill 变化；如果当前任务的 Mention 列表未刷新，则重新打开任务或重启 Codex 后验证 `@code-comment`。
+Codex 应自动检测 Skill 变化；如果当前任务的 Mention 列表未刷新，则重新打开任务或重启 Codex 后验证 `@codeComment`。
 
 ## 影响文件
 
-- 新增 `skills/code-comment/SKILL.md`。
-- 新增 `skills/code-comment/agents/openai.yaml`。
+- 新增 `skills/codecomment/SKILL.md`。
+- 新增 `skills/codecomment/agents/openai.yaml`。
 - 修改 `apps/api/src/seed/seed-data.ts`。
 - 修改 `apps/api/test/skills.service.spec.ts`。
-- 新增 `docs/03-code-comment-skill-spec.md`。
+- 新增 `docs/03-codecomment-skill-spec.md`。
 - 修改 `docs/00-skill-hub-docs-index.md`。
 - 修改 `docs/02-tech-stack-and-architecture.md`。
 - 修改 `docs/seed-data.md`。
-- 安装仓库外副本 `~/.codex/skills/code-comment`。
+- 安装仓库外副本 `~/.codex/skills/codecomment`。
 
 ## 验证
 
-- 先在后端测试中新增失败断言，验证 skill 数量、`standard` 分类筛选、`code-comment` 详情和 `@code-comment` 展示文本。
+- 先在后端测试中新增失败断言，验证 skill 数量、`standard` 分类筛选、`codecomment` 详情和 `@codeComment` 展示文本。
 - 运行 `init_skill.py` 初始化真实 skill，并运行 `quick_validate.py` 校验目录、名称和 frontmatter。
 - 运行后端聚焦测试，确认列表、分类、详情和清空数据行为通过。
 - 运行相关 TypeScript 类型检查。
-- 对比仓库和 `~/.codex/skills/code-comment` 的两个文件。
-- 确认本机 `mentions_v2` 仍启用，并在 Codex 新任务中检查 `@code-comment` 是否出现在 Mention 列表。
+- 对比仓库和 `~/.codex/skills/codecomment` 的两个文件。
+- 确认本机 `mentions_v2` 仍启用，并在 Codex 新任务中检查 `@codeComment` 是否出现在 Mention 列表。
 - 页面只依赖后端通用 DTO；人工打开 `/skills` 检查新增条目、筛选、预览和详情，不新增或伪造运行入口。
 
 ## 风险与边界
 
-- `@code-comment` 是当前 Codex 桌面端 Mention 行为，CLI 和 IDE 的标准 Skill 选择仍可使用 `$code-comment`；两者都写入元数据，避免入口描述不一致。
+- `@codeComment` 是当前 Codex 桌面端 Mention 行为，CLI 和 IDE 的标准 Skill 选择使用内部名称 `$codecomment`；两者都写入元数据，避免入口描述不一致。
 - 仓库源文件和本机实体副本存在同步成本，因此每次安装后必须进行文件对比。
 - 后端展示数据不是对 `SKILL.md` 的自动解析结果，更新真实 skill 时必须同步检查 seed 摘要。
 - 当前工作区已有其他未提交改动，实现时只修改上述目标文件，不覆盖或提交用户的无关改动。
