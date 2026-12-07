@@ -1,0 +1,123 @@
+{
+  "created_at": "2026-11-04T13:53:49.917321+08:00",
+  "source_directory": "/Users/liguangyao/Desktop/homsom/Homsom.PC.SGUI.Client/skillhub",
+  "archive_destination": "/Users/liguangyao/Desktop/ai/SkillHub/backups/misplaced-sgui-skillhub-20261104-135349",
+  "purpose": "Preserve the independent SkillHub prototype mistakenly created in the SGUI business repository; archived for reference, not merged into active SkillHub code.",
+  "excluded": "node_modules dependency files only; package manifests and lockfiles are included",
+  "source_file_count": 25,
+  "excluded_dependency_file_count": 736,
+  "archive_sha256": "b36a6d3d7545670cb4d69fb2c6f69c08432f432fd7c6ca1d927dd28ac4307d6e",
+  "business_file": "src/components/c-black-screen/c-black-screen.vue",
+  "business_file_sha256": "ad22689fac15e01341537d620e3cb4e9c2cac9b998f5831a65684d8969d2f66d",
+  "business_diff_sha256": "db98465ceb3366ab66e6704edef0aaca849cdc95dd89ce828c7564b45260e997",
+  "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files": {
+    "skillhub/README.md": {
+      "sha256": "d8afc6f2a34ae8eddfe30dfcaaa384cf655666ea9075de8f624209e967835259",
+      "bytes": 4669
+    },
+    "skillhub/.gitignore": {
+      "sha256": "1f2cd2f2ecd0abb7a622ef1b287e4b86470448341cc8e0034dbdebffa6a36a36",
+      "bytes": 53
+    },
+    "skillhub/web/index.html": {
+      "sha256": "09c07022ee25db3e2adb57b96493626e9e67efb12c3cf3ffb9e1e9869b920eb5",
+      "bytes": 352
+    },
+    "skillhub/web/vite.config.js": {
+      "sha256": "90894c9bc2e40c59e5b5aee731825df7179dd02a21e161d541e1416ac937cdef",
+      "bytes": 357
+    },
+    "skillhub/web/package-lock.json": {
+      "sha256": "b1c88958b01970a0597552facb69ff3eb645b130c23002c8d69b750cafbebd17",
+      "bytes": 44527
+    },
+    "skillhub/web/package.json": {
+      "sha256": "8bb8b84b0ca0524a9cbbcaddeeb02ac1776a6ded637f49a312ee801f74016484",
+      "bytes": 387
+    },
+    "skillhub/web/src/App.vue": {
+      "sha256": "a7346d0645f8f2fac7363450dfde347334485f5c520e30facc3be66cc1d5e07d",
+      "bytes": 9549
+    },
+    "skillhub/web/src/main.js": {
+      "sha256": "5d2f4c0f5d289c2624f3569aea0b5a48e48cb0d22ef5f57a5ba47d64a0ec7969",
+      "bytes": 115
+    },
+    "skillhub/web/src/style.css": {
+      "sha256": "c209d2497f4ad38b2720a729c03c552f69f51f7762610236892f0e049e7e9345",
+      "bytes": 9825
+    },
+    "skillhub/web/src/api.js": {
+      "sha256": "a9adb44525062afbb710344a719c20935bff39c9ab4010b8e7f00269bdc09a1e",
+      "bytes": 544
+    },
+    "skillhub/server/skill-store.test.js": {
+      "sha256": "d84380ffa2c4ad88b44af3ee6788cf543544eebce9e307b159643092a17dc377",
+      "bytes": 5726
+    },
+    "skillhub/server/skill-store.js": {
+      "sha256": "1505173650908016be4e1d17350cab9a3dce746ca80dea9942cde4956da9a80b",
+      "bytes": 9630
+    },
+    "skillhub/server/index.js": {
+      "sha256": "97dc29d6ac6b3d1ac816144f3d54845c6e4f5b5730bd59ec7a52159f0734428e",
+      "bytes": 1292
+    },
+    "skillhub/server/http.test.js": {
+      "sha256": "eabcc6aaa451f5ce3d9238c9ac093d5a9defe49abbe853bd5f740d57c3f4c3f1",
+      "bytes": 2312
+    },
+    "skillhub/server/package-lock.json": {
+      "sha256": "9fc72dbc606359e8a388d96aec65638ae04b627ac193856e838175808bf8939d",
+      "bytes": 1013
+    },
+    "skillhub/server/package.json": {
+      "sha256": "aca5361fe1506144fbbd1176035afef54a968a7624412e0c686e8d7aa8e0d7cb",
+      "bytes": 282
+    },
+    "skillhub/server/http.js": {
+      "sha256": "d92771aa2c7bcefb03161eefed262ebb65e2ad633b5139b1d353cea8f1846429",
+      "bytes": 3539
+    },
+    "skillhub/docs/codex-verification.json": {
+      "sha256": "6e5b969acc2c5982719b324c568306da4e6514a290103e4d4dea6c0ed725a421",
+      "bytes": 3121
+    },
+    "skillhub/docs/implementation-plan.md": {
+      "sha256": "1553df6bdd602a5680ade35599b93d79d0c80a6ea83ca812939c1c1008c3e8a6",
+      "bytes": 3715
+    },
+    "skillhub/docs/verification.md": {
+      "sha256": "c0cfb8cb1779c2d6887c858bd5084eb387dec3f65b41f2fa4e85e57606652e24",
+      "bytes": 3057
+    },
+    "skillhub/scripts/codex-discovery.mjs": {
+      "sha256": "3103dc9f838f2b284990dd1c8b4e5e282ad448f8ff58905490cb3c9a9d84bd1a",
+      "bytes": 915
+    },
+    "skillhub/scripts/verify-codex.mjs": {
+      "sha256": "e933e5763e070610b6352adddbbacb423eaa72ca714920ba97bc8e530201bde7",
+      "bytes": 5680
+    },
+    "skillhub/scripts/codex-discovery.test.mjs": {
+      "sha256": "4e6c899ed86b0131dc829377c54a02982e760f2848b96272b519d9a8e02149c7",
+      "bytes": 1520
+    },
+    "skillhub/skills/minimal-change-plan/SKILL.md": {
+      "sha256": "e7cd05b78c2de25c9ebbf9a61004f035246af5a3d83c7c9c21b65257cc2040b9",
+      "bytes": 3318
+    },
+    "skillhub/skills/minimal-change-plan/agents/openai.yaml": {
+      "sha256": "92edc4f70aaf2d858fd99798e4261ec5f7586207049c10cb5143bbafc2416f92",
+      "bytes": 344
+    }
+  },
+  "findings": {
+    "business_references_found": false,
+    "existing_skill_source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-minimal-change-plan",
+    "installed_skill_link": "/Users/liguangyao/.agents/skills/gy-minimal-change-plan",
+    "merge_required": false,
+    "unique_prototype_features": "Standalone Vue + Node skill editor and installer; current canonical SkillHub uses Next.js + NestJS with read-only skill pages."
+  }
+}

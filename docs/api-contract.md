@@ -53,7 +53,7 @@ category=review
 {
   "ok": true,
   "result": {
-    "categories": 4,
+    "categories": 3,
     "skills": 4
   }
 }
@@ -67,7 +67,7 @@ category=review
 {
   "ok": true,
   "result": {
-    "categories": 4,
+    "categories": 3,
     "skills": 4
   }
 }

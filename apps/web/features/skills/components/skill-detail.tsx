@@ -8,6 +8,7 @@ import { getSkill } from "../api";
 import { SkillErrorState } from "./skill-error-state";
 import { SkillQueryProvider } from "./skill-query-provider";
 import { SkillStatusBadge, formatUpdatedAt } from "./skill-status";
+import { isSkillHighlight, SkillHighlights } from "./skill-highlights";
 
 export function SkillDetail({ skillId }: { skillId: string }) {
   return (
@@ -69,6 +70,7 @@ function SkillDetailContent({ skillId }: { skillId: string }) {
             <p>{skill.summary}</p>
           </section>
 
+          <SkillHighlights sections={skill.sections} headingLevel={2} />
           <DetailList title="适用场景" items={skill.usageScenarios} />
 
           <section className="skill-section">
@@ -85,10 +87,10 @@ function SkillDetailContent({ skillId }: { skillId: string }) {
           <DetailList title="输出结构" items={skill.outputSummary} />
           <DetailList title="注意事项" items={skill.notes} />
 
-          {skill.sections.map((section) => (
+          {skill.sections.filter((section) => !isSkillHighlight(section)).map((section) => (
             <section key={section.id} className="skill-section">
               <h2>{section.title}</h2>
-              <p>{section.content}</p>
+              <p className="skill-section-text">{section.content}</p>
             </section>
           ))}
         </div>

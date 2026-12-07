@@ -1,10 +1,10 @@
 # SkillHub MVP Implementation Plan
 
-> **For Codex:** 先阅读根目录 `AGENTS.md` 和本文件，再按任务顺序实现。第一版只做个人版技能管理 MVP。不要实现运行、编辑、设置、文档、GitHub、MCP、审查执行、问题列表、运行记录、`SKILL.md` 导出。
+> **For Codex:** 先阅读根目录 `AGENTS.md` 和本文件，再按任务顺序实现。第一版做个人版技能管理 MVP，并包含一个只读 workspace dashboard MCP。不要实现运行、编辑、设置、文档、GitHub、通用 MCP 管理、审查执行、问题列表、运行记录、`SKILL.md` 导出。
 
-**Goal:** 构建一个真实可运行的个人版技能管理 MVP，前端展示全部来自后端接口，后端提供 seed 示例数据和清空能力。
+**Goal:** 构建一个真实可运行的个人版技能管理 MVP，前端展示全部来自后端接口，后端提供 seed 示例数据和清空能力，并提供只读本地多项目 MCP 工作台。
 
-**Architecture:** 使用 TypeScript monorepo。`apps/web` 是 Next.js 前端，`apps/api` 是 NestJS 后端，`packages/shared` 放共享类型。第一版只实现技能列表、技能详情、分类、seed 创建和清空。
+**Architecture:** 使用 TypeScript monorepo。`apps/web` 是 Next.js 前端，`apps/api` 是 NestJS 后端，`packages/shared` 放共享类型，`packages/workspace-dashboard-mcp` 放只读 MCP Server。第一版实现技能列表、技能详情、分类、seed 创建和清空，以及 `/mcp` 只读工作台。
 
 **Tech Stack:** pnpm workspace, Turborepo, Next.js App Router, React, TypeScript, Tailwind CSS, TanStack Query, NestJS, Prisma, PostgreSQL 或开发期 SQLite, Vitest, Testing Library, Playwright smoke test.
 
@@ -17,7 +17,7 @@
 - [ ] 读取 `docs/02-tech-stack-and-architecture.md`。
 - [ ] 读取 `docs/04-frontend-page-design.md`。
 - [ ] 查看设计图 `docs/assets/visual-v3-engineering-console-chinese-mvp.png`。
-- [ ] 确认第一版不实现任何禁用功能。
+- [ ] 确认第一版不实现任何禁用功能；MCP 仅限只读 workspace dashboard。
 
 ## 1. 初始化项目结构
 
@@ -157,18 +157,24 @@ DELETE /api/dev/seed
 GET /api/skills?keyword=审查&category=review
 ```
 
-seed 示例技能：
+当前八项真实 skill 的只读映射（`source: "manual"`）：
 
-- 项目审查
-- 需求拆解
-- 缺陷排查
-- 发布总结
+- GY Project Review
+- GY Code Design
+- GY 最小改动方案 · gy-minimal-change-plan
+- GY Prompt Design
+- GY Test Cases
+- GY Git
+- GY Push
+- GY Weekly Report
 
 要求：
 
+- 八项版本依次为 Project Review 2.0.0、Code Design 5.0.0、最小改动方案 3.0.0、Prompt Design 1.0.0、Test Cases 1.0.0、Git 2.1.2、Push 1.0.0 和 Weekly Report 1.0.0，均显式调用。最小改动方案先给出改动文件和关键代码，等待用户后续确认后实施。Prompt Design 生成、优化或评审提示词，不执行待处理材料中的任务。职责与退役承接见 `docs/08-gy-skills-consolidation.md`。
+- 当前 SeedStoreService 为内存 Map，更新 seed-data 后重启后端即可，不清空 seed、不新增数据库迁移；保留审查、需求、规范三个分类。
 - 所有 seed 数据在后端定义。
 - 前端不得复制 seed 内容。
-- seed 数据带 `source: "seed"`。
+- 当前真实个人 skill 的只读映射带 `source: "manual"`。
 - `POST /api/dev/seed` 和 `DELETE /api/dev/seed` 仅开发环境可用。
 
 验收：
@@ -198,12 +204,12 @@ apps/web/features/skills/components/skill-error-state.tsx
 页面必须包含：
 
 - 左侧品牌 `Skill Hub`。
-- 左侧唯一导航项 `技能`。
+- 左侧导航项 `技能`、`MCP`。
 - 底部静态 `个人工作区`，不要下拉箭头。
 - 主标题 `技能管理`。
 - 副标题 `管理个人沉淀的 Codex 工作流说明`。
 - 搜索框占位 `搜索技能`。
-- 分类筛选：全部、审查、需求、排查、发布。
+- 分类筛选：全部、审查、需求、规范。
 - 表格列：名称、分类、状态、版本、更新时间。
 - 右侧只读预览。
 - `查看详情` 链接。
@@ -216,7 +222,7 @@ apps/web/features/skills/components/skill-error-state.tsx
 - 设置。
 - 文档。
 - GitHub。
-- MCP。
+- 通用 MCP 管理。
 - 运行记录。
 - 风险分数。
 - 最近活动。
@@ -260,7 +266,7 @@ apps/web/features/skills/components/skill-detail.tsx
 要求：
 
 - 只读。
-- 全中文。
+- 说明文案使用中文；已注册的 `GY ...` skill 名称保留原始英文与大小写。
 - 页面刷新后可独立加载。
 - 找不到技能时显示合理错误状态。
 
@@ -286,7 +292,7 @@ pnpm --filter web build
 Playwright 冒烟路径：
 
 ```text
-打开 /skills -> 搜索“审查” -> 点击“项目审查” -> 点击“查看详情” -> 看到详情页标题
+打开 /skills -> 搜索“GY” -> 点击“GY Project Review” -> 点击“查看详情” -> 看到详情页标题
 ```
 
 验收：
@@ -323,6 +329,5 @@ docs/roadmap.md
 - seed 可创建、可清空。
 - 清空 seed 后页面有空状态。
 - 页面没有禁用功能入口。
-- 中文 UI 文案一致。
+- 中文说明文案一致，`GY ...` skill 展示名与 Codex 注册名称一致。
 - 构建和测试通过，或明确说明无法运行的原因。
-

@@ -1,10 +1,13 @@
-import { Controller, Delete, ForbiddenException, Post } from "@nestjs/common";
+import { Controller, Delete, ForbiddenException, Inject, Post } from "@nestjs/common";
 
 import { SeedStoreService } from "../seed/seed-store.service";
 
 @Controller("dev")
 export class DevController {
-  constructor(private readonly seedStore: SeedStoreService) {}
+  constructor(
+    @Inject(SeedStoreService)
+    private readonly seedStore: SeedStoreService
+  ) {}
 
   @Post("seed")
   seed() {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { SkillDetailDto, SkillListItemDto } from "@skillhub/shared";
 
 import { SkillStatusBadge } from "./skill-status";
+import { SkillHighlights } from "./skill-highlights";
 
 interface SkillPreviewProps {
   skill: SkillDetailDto | undefined;
@@ -48,6 +49,7 @@ export function SkillPreview({
                 <p>{skill.summary}</p>
               </section>
 
+              <SkillHighlights sections={skill.sections} />
               <PreviewList title="适用场景" items={skill.usageScenarios} />
               <PreviewWorkflow skill={skill} />
               <PreviewList title="输出结构" items={skill.outputSummary} />

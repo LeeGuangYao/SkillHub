@@ -1,0 +1,7 @@
+interface:
+  display_name: "GY Project Review"
+  short_description: "统一审查本地改动或指定分支差异，解释业务变化与有证据的回归问题"
+  default_prompt: "使用 $gy-project-review 审查本次改动；指定基准时比较分支，否则检查本地改动，按证据报告业务影响、问题与验证限制。"
+
+policy:
+  allow_implicit_invocation: false

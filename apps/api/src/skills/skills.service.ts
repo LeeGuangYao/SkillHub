@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import type {
   ListResponse,
   SkillDetailDto,
@@ -14,7 +14,10 @@ export interface SkillSearchQuery {
 
 @Injectable()
 export class SkillsService {
-  constructor(private readonly seedStore: SeedStoreService) {}
+  constructor(
+    @Inject(SeedStoreService)
+    private readonly seedStore: SeedStoreService
+  ) {}
 
   findAll(query: SkillSearchQuery): ListResponse<SkillListItemDto> {
     const keyword = normalize(query.keyword);

@@ -1,0 +1,7 @@
+interface:
+  display_name: "GY Weekly Report"
+  short_description: "按项目整理周报或基于手改稿定稿，复制到邮件时保留标题和列表"
+  default_prompt: "使用 $gy-weekly-report 按项目整理我本周的 Codex 工作，生成可复制到邮件的初稿。"
+
+policy:
+  allow_implicit_invocation: false

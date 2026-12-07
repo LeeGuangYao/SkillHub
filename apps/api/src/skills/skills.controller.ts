@@ -1,10 +1,13 @@
-import { Controller, Get, Param, Query } from "@nestjs/common";
+import { Controller, Get, Inject, Param, Query } from "@nestjs/common";
 
 import { SkillSearchQuery, SkillsService } from "./skills.service";
 
 @Controller("skills")
 export class SkillsController {
-  constructor(private readonly skillsService: SkillsService) {}
+  constructor(
+    @Inject(SkillsService)
+    private readonly skillsService: SkillsService
+  ) {}
 
   @Get()
   findAll(

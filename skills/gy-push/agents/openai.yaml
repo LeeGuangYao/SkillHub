@@ -1,0 +1,7 @@
+interface:
+  display_name: "GY Push"
+  short_description: "直接推送当前分支已提交的代码，打开飞书发布清单和 Jenkins 打包选择页"
+  default_prompt: "使用 $gy-push 推送当前分支已有的提交，并打开本机发布选择页。"
+
+policy:
+  allow_implicit_invocation: false

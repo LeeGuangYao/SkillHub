@@ -2,9 +2,9 @@
 
 ## 已确认答案
 
-### 1. 第一版是否真实创建 `SKILL.md`
+### 1. 第一版是否在页面中创建 `SKILL.md`
 
-不需要。第一版只展示技能信息和说明，不生成、不导出、不安装真实 `SKILL.md`。
+不在页面中创建。Skill Hub 第一版仍然只展示技能信息和说明，不提供生成、导出、安装入口；但仓库可以维护本机真实 Codex skill 源文件，并由后端 seed 作为只读展示数据返回。
 
 ### 2. 审查是否执行
 
@@ -20,7 +20,11 @@
 
 ### 5. 是否双语
 
-只使用中文。页面文案、示例内容、详情说明都用中文。
+页面文案、示例内容和详情说明使用中文；已注册的 `GY ...` skill 展示名保留原始英文与大小写。
+
+### 6. 是否接 MCP
+
+接一个真实可执行的只读 MCP：`gy-workspace-dashboard-mcp`。SkillHub 前端页面通过后端转发执行，Codex 也可以直接配置该 MCP Server 调用。第一版不做通用 MCP 管理器，不做写操作。
 
 ## 收紧后的产品建议
 
@@ -45,6 +49,7 @@
 - 数据库模型。
 - seed 创建和清空。
 - Loading、Empty、Error 状态。
+- 只读 MCP 工作台。
 
 ## 第一版应该删除
 
@@ -55,7 +60,7 @@
 - Runs。
 - Findings。
 - 审查队列。
-- MCP。
+- 通用 MCP 管理。
 - GitHub。
 - 风险分数。
 - 最近运行。
@@ -83,22 +88,22 @@
 
 完成列表、筛选、详情、后端接口和 seed 数据。
 
-### Step 2：真实创建 skill
+### Step 2：真实创建 skill 管理能力
 
-支持新增、编辑、删除、版本记录。这个阶段再考虑是否生成 `SKILL.md`。
+支持在 Skill Hub 页面中新增、编辑、删除、版本记录。这个阶段再考虑是否由页面生成 `SKILL.md`。
 
-### Step 3：辅助审查和 MCP
+### Step 3：辅助审查和更多 MCP
 
-等技能管理模型稳定后，再接审查辅助分析、MCP 工具状态或 GitHub。
+当前先接只读 workspace dashboard MCP。等技能管理模型稳定后，再接审查辅助分析、更多 MCP Server 管理或 GitHub。
 
 ## 我现在的推荐决策
 
 ```text
 视觉方向：Engineering Console 收缩版
 产品范围：个人技能管理
-页面语言：中文
+页面语言：中文说明文案，`GY ...` skill 名称保留注册名称
 数据来源：后端接口
 开发数据：后端 seed，可清空
-第一版禁用：Run / Edit / Settings / Docs / MCP / GitHub / Findings
+第一版禁用：Run / Edit / Settings / Docs / 通用 MCP 管理 / GitHub / Findings
 技术栈：Next.js + NestJS + PostgreSQL + Prisma
 ```

@@ -1,0 +1,350 @@
+{
+  "created_at": "2026-11-04T13:09:56.973770+08:00",
+  "workspace": "/Users/liguangyao/Desktop/ai/SkillHub",
+  "files": [
+    {
+      "archive_path": "workspace/skills/gy-code-design/SKILL.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-code-design/SKILL.md",
+      "sha256": "f72b229e6e927dd83db0402301a32c5cfa166b0752a1f72fd56ec759763f863a"
+    },
+    {
+      "archive_path": "workspace/skills/gy-code-design/agents/openai.yaml",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-code-design/agents/openai.yaml",
+      "sha256": "8c981bc108df0fd4715867b1ebdb46d66177a15920915c0fdc752c39cdb17d76"
+    },
+    {
+      "archive_path": "workspace/skills/gy-code-design/references/deliverables.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-code-design/references/deliverables.md",
+      "sha256": "6072b51b141e922f8fb2239797074f668045aee15e2afc47f0a3bb8e518f888a"
+    },
+    {
+      "archive_path": "workspace/skills/gy-code-design/references/handoff-prompt.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-code-design/references/handoff-prompt.md",
+      "sha256": "258a0a9d06b79de3b632485edc92ea70bb96beb2cd797c4c2efbd59ea4c2f097"
+    },
+    {
+      "archive_path": "workspace/skills/gy-codecomment/SKILL.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-codecomment/SKILL.md",
+      "sha256": "0781c6932e20b07423a5586bdc9ec44f7110c5be179db86dd61fbb46b0424f34"
+    },
+    {
+      "archive_path": "workspace/skills/gy-codecomment/agents/openai.yaml",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-codecomment/agents/openai.yaml",
+      "sha256": "2118df6b9d2265f289d7682c37bab92e52a2df2bfff38b27ada46e97032cf3ff"
+    },
+    {
+      "archive_path": "workspace/skills/gy-git/SKILL.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git/SKILL.md",
+      "sha256": "e88d94a94e07dab76e2160334232426fc605b980a14d87ed88bd837a66521956"
+    },
+    {
+      "archive_path": "workspace/skills/gy-git/agents/openai.yaml",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git/agents/openai.yaml",
+      "sha256": "0b03a38a44ef7107e8b99a15dd72a4cb4a369f526748f52da02f9b304385baf5"
+    },
+    {
+      "archive_path": "workspace/skills/gy-git/references/execution.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git/references/execution.md",
+      "sha256": "869f46ea1a8c4366cfbff45167c4bff2c49b3fbb9262d52c70aee4751142ecf2"
+    },
+    {
+      "archive_path": "workspace/skills/gy-git/references/review.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git/references/review.md",
+      "sha256": "6774cbe30cfa23817067e8ee206851181d50c32adc2e6ee644db50fc5459b246"
+    },
+    {
+      "archive_path": "workspace/skills/gy-git/scripts/gy_git.py",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git/scripts/gy_git.py",
+      "sha256": "90d42e9c961550d48c375b76f6b3034909b9d869cc7f7a029cd40578bc322ea4"
+    },
+    {
+      "archive_path": "workspace/skills/gy-git/scripts/gy_git_test.py",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git/scripts/gy_git_test.py",
+      "sha256": "375e167f5ad29230fd557d6691d872140d703e834a0321d89cb80812c95d5f3c"
+    },
+    {
+      "archive_path": "workspace/skills/gy-minimal-change-plan/SKILL.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-minimal-change-plan/SKILL.md",
+      "sha256": "ebf29d0a03dc280aeaabfa9840b534c88a255a806076934aac4d6537158a8aba"
+    },
+    {
+      "archive_path": "workspace/skills/gy-minimal-change-plan/agents/openai.yaml",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-minimal-change-plan/agents/openai.yaml",
+      "sha256": "4bf5818c474b2bfa46acdc08801a1741b80847ece1a5be903191342faa9f95fe"
+    },
+    {
+      "archive_path": "workspace/skills/gy-project-review/SKILL.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-project-review/SKILL.md",
+      "sha256": "e0708a304ffb1678f633d6bae734854a300cd92724c0b11325a7625a7bfc5f26"
+    },
+    {
+      "archive_path": "workspace/skills/gy-project-review/agents/openai.yaml",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-project-review/agents/openai.yaml",
+      "sha256": "fa1cc25e932b75e8803abf5d929e670707fdeae878c8d9323f13d6975db8c1d2"
+    },
+    {
+      "archive_path": "workspace/skills/gy-project-review/references/report.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-project-review/references/report.md",
+      "sha256": "ee131771d0230f06c70bfe3ccbb69f6c54a49ca9b3e6ddb3ea6347d6feb01e41"
+    },
+    {
+      "archive_path": "workspace/skills/gy-release-branch-review/SKILL.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-release-branch-review/SKILL.md",
+      "sha256": "c78f065f81283a79b0740feeb975310887291c61faeb8491ffd01776feb6e5b8"
+    },
+    {
+      "archive_path": "workspace/skills/gy-release-branch-review/agents/openai.yaml",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-release-branch-review/agents/openai.yaml",
+      "sha256": "ff1f9f501bbb3212a41a65203f7f08335d15c789875995ad110027afaceed670"
+    },
+    {
+      "archive_path": "workspace/skills/gy-release-branch-review/references/report.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-release-branch-review/references/report.md",
+      "sha256": "437ae7259deb6f4ed35cd0477ede0a8359be89ae26db5d7c5af396b0bf265fc9"
+    },
+    {
+      "archive_path": "workspace/skills/gy-requirement/SKILL.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-requirement/SKILL.md",
+      "sha256": "f39246227b3fec66b0a21f6a3e5f94f48e7b36b6bf76c0e31e68db0861486e95"
+    },
+    {
+      "archive_path": "workspace/skills/gy-requirement/agents/openai.yaml",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-requirement/agents/openai.yaml",
+      "sha256": "d39daecb373a11b7308cb896b74ba9a95db9966231a075161991059e7c45b1e6"
+    },
+    {
+      "archive_path": "workspace/skills/gy-requirement/references/plan-and-report.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-requirement/references/plan-and-report.md",
+      "sha256": "d902e7b9ff572fdb2831b4d25634e414f88a2d44a75c629fd3b3559635288513"
+    },
+    {
+      "archive_path": "workspace/docs/00-skill-hub-docs-index.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/00-skill-hub-docs-index.md",
+      "sha256": "87a6b211af006829fadc7ceca0b3196f74f8c574d61b95e1e3ef6ee09476b16e"
+    },
+    {
+      "archive_path": "workspace/docs/01-product-scope.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/01-product-scope.md",
+      "sha256": "b7c4be5f6eaee71d99666e2f6c4301b086aaed8e96f77e327f8d29a4525ab8f0"
+    },
+    {
+      "archive_path": "workspace/docs/02-tech-stack-and-architecture.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/02-tech-stack-and-architecture.md",
+      "sha256": "4e1295dd7c99bc720b36bade707ede5f322e164864e8a7787170e3cafc3690ae"
+    },
+    {
+      "archive_path": "workspace/docs/03-gy-code-design-skill-spec.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/03-gy-code-design-skill-spec.md",
+      "sha256": "93a2dc3f18438ceb8036bbead66bc76250c2dfe89ae0a08ae49758cd43773d64"
+    },
+    {
+      "archive_path": "workspace/docs/03-gy-codecomment-skill-spec.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/03-gy-codecomment-skill-spec.md",
+      "sha256": "69a241745fb36439d73c89a13e967918d022994eb6a86860812604d02cc51476"
+    },
+    {
+      "archive_path": "workspace/docs/03-gy-git-skill-spec.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/03-gy-git-skill-spec.md",
+      "sha256": "89b79e3547d4af919f6717fb02a8925d91d1d5c3d7e34c0e6246fefc67b1f0e1"
+    },
+    {
+      "archive_path": "workspace/docs/03-gy-project-review-skill-spec.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/03-gy-project-review-skill-spec.md",
+      "sha256": "8000fcd6eaba1cbc85ecd16c51df34ce61a16ff04ade34d682eff1136de0e775"
+    },
+    {
+      "archive_path": "workspace/docs/03-gy-release-branch-review-skill-spec.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/03-gy-release-branch-review-skill-spec.md",
+      "sha256": "73ef2eecb275887b24bb0c654b08235b4aa2a54b0540b879d343a3e6af8bf0a8"
+    },
+    {
+      "archive_path": "workspace/docs/03-gy-requirement-skill-spec.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/03-gy-requirement-skill-spec.md",
+      "sha256": "03527a666499f0591efba68729364e7d72192c4e3308d542d4f73f63bc0a50ce"
+    },
+    {
+      "archive_path": "workspace/docs/04-frontend-page-design.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/04-frontend-page-design.md",
+      "sha256": "162673d13631e8e35980879afd7ab745291fa4d5e747ab183824f40244ea0174"
+    },
+    {
+      "archive_path": "workspace/docs/05-codex-implementation-plan.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/05-codex-implementation-plan.md",
+      "sha256": "2d3bc5c27b09f6af168ba9e774229e48b04ca4e27257b905ee358287ffc3877b"
+    },
+    {
+      "archive_path": "workspace/docs/06-questions-and-recommendations.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/06-questions-and-recommendations.md",
+      "sha256": "262f21c4f1939e95d6bb8d639f9076599ab73f418f6a950d3158873dc2289ff6"
+    },
+    {
+      "archive_path": "workspace/docs/07-gpt-6-astra-skill-update.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/07-gpt-6-astra-skill-update.md",
+      "sha256": "dd6475399a8325dfa648c12b3b9a3197d81223d443d288e0993644867adadfd5"
+    },
+    {
+      "archive_path": "workspace/docs/api-contract.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/api-contract.md",
+      "sha256": "64ad5eac26850240927bc76ccbedd70beb47462c4d5684ccfd9d93875492eb79"
+    },
+    {
+      "archive_path": "workspace/docs/assets/visual-v3-engineering-console-chinese-mvp.png",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/assets/visual-v3-engineering-console-chinese-mvp.png",
+      "sha256": "3dd55820daaa3f7017867071d8c18f7d4acd4f92d3af91f13e9fe1628e293b65"
+    },
+    {
+      "archive_path": "workspace/docs/roadmap.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/roadmap.md",
+      "sha256": "7173564f13af6f9392f53a60be8e9741af88bc5638967e40d4c1beb3313f5bd9"
+    },
+    {
+      "archive_path": "workspace/docs/seed-data.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/seed-data.md",
+      "sha256": "3154e5f221d7fedacadbb75a190c88b347b0abfcef87ed82fd92e8cdff02532b"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-06-29-gy-project-review-skill-implementation.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-06-29-gy-project-review-skill-implementation.md",
+      "sha256": "4e15d63c57b4839335d261c29e7133dcbca58d4614caa9df6de0cbf3ea602a18"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-07-03-workspace-dashboard-mcp.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-07-03-workspace-dashboard-mcp.md",
+      "sha256": "bbe85b8c8595ff1bc763c85a593440af37449a02f9d507846f852c37bfb640b7"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-07-13-gy-codecomment-skill.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-07-13-gy-codecomment-skill.md",
+      "sha256": "003f117510c85ea0258dd75edd28a9300d0838cb40cfd344e0d8f8624a6d1c48"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-07-13-gy-requirement-skill.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-07-13-gy-requirement-skill.md",
+      "sha256": "d390a4f84dfbd7a9d0f3e8db8bd8fa18a66049d876083d5383ec1e4b0f767a4c"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-07-23-gy-git-fast-path.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-07-23-gy-git-fast-path.md",
+      "sha256": "8fa35d4a99c26d6f67a5befb67e086d8811201d9b6cdd342e1c8e22d96e7ad44"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-08-26-gy-code-design.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-08-26-gy-code-design.md",
+      "sha256": "e09b571c44f4b324e122067d43e8dd177e9265ea70ed1deb0a95ecf34dd60be3"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-09-08-gpt-6-astra-skills.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-09-08-gpt-6-astra-skills.md",
+      "sha256": "9665a451df55616c610e33e272d4b798ca9c961ffe11ff92d244b0328d204df7"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-09-15-gy-git-invocation-latency.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-09-15-gy-git-invocation-latency.md",
+      "sha256": "6ffe264c9cee478faf7e8a211bd5bfffff81c2379add679dcb7344167494aa09"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/plans/2026-09-15-gy-git-single-run.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/plans/2026-09-15-gy-git-single-run.md",
+      "sha256": "6937504910baf46ce44bbefea43a4d59333943d01317520ea151bb3d89199a24"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/specs/2026-06-29-gy-project-review-skill-design.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/specs/2026-06-29-gy-project-review-skill-design.md",
+      "sha256": "46f61af5c5f01ed7f3e77a600227ae5c368e0ad8f4f7e5240408ecb0edbd66cf"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/specs/2026-07-13-gy-codecomment-skill-design.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/specs/2026-07-13-gy-codecomment-skill-design.md",
+      "sha256": "5b5917b466347817693b983e0861c32159363e4e0353ef127824d4f24b845f1d"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/specs/2026-07-13-gy-requirement-skill-design.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/specs/2026-07-13-gy-requirement-skill-design.md",
+      "sha256": "404ad14aa30f1daf877ea5539581692c9246458d84a89d53b697a6ccf0936cad"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/specs/2026-07-23-gy-git-fast-path-design.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/specs/2026-07-23-gy-git-fast-path-design.md",
+      "sha256": "827493b9e5458b898c6468373495405abb0c98115511ab4e749799fb37cd20b1"
+    },
+    {
+      "archive_path": "workspace/docs/superpowers/specs/2026-08-26-gy-code-design-skill-design.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/docs/superpowers/specs/2026-08-26-gy-code-design-skill-design.md",
+      "sha256": "43ffc4b19cbc627acbbc7eb5c79afb517fe965a07fae7ab80691d5892a352ba8"
+    },
+    {
+      "archive_path": "workspace/AGENTS.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/AGENTS.md",
+      "sha256": "980d9ae53d589e6fc84113415c41fed105274b6eb198cda93d37382367bbd351"
+    },
+    {
+      "archive_path": "workspace/CODEX_EXECUTION_PLAN.md",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/CODEX_EXECUTION_PLAN.md",
+      "sha256": "1e82b78f4273b3d3476fe5abb332cbf293405a034af1d59c6c717dbac9396105"
+    },
+    {
+      "archive_path": "workspace/apps/api/src/seed/seed-data.ts",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/apps/api/src/seed/seed-data.ts",
+      "sha256": "2c41df709aa411ff5bd735762a76bfdb208e376875e39d964132f09836d973ab"
+    },
+    {
+      "archive_path": "workspace/apps/api/test/skills.service.spec.ts",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/apps/api/test/skills.service.spec.ts",
+      "sha256": "01ea30e65757697dcb91d5a3e3df0d4468d747ae7e68c129fc7647df5136679d"
+    },
+    {
+      "archive_path": "workspace/apps/web/features/skills/__tests__/skill-shell.test.tsx",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/apps/web/features/skills/__tests__/skill-shell.test.tsx",
+      "sha256": "dd95a37b565c63aad2abb1c800d079bc9752d6729d73a75770a624f66c5ef25b"
+    },
+    {
+      "archive_path": "workspace/apps/web/tests/skills-smoke.spec.ts",
+      "source": "/Users/liguangyao/Desktop/ai/SkillHub/apps/web/tests/skills-smoke.spec.ts",
+      "sha256": "091e86be2c8ebf17416853d2934b954ddc127278216f68c96d6604922639cf01"
+    },
+    {
+      "archive_path": "user-config/AGENTS.md",
+      "source": "/Users/liguangyao/.codex/AGENTS.md",
+      "sha256": "843f7dc1d49007c0b65f1bf6ebbcc2a8fd2050cd6c65e91c93a13eaf869ecbb2"
+    }
+  ],
+  "links": {
+    "/Users/liguangyao/.agents/skills/gy-code-design": {
+      "is_symlink": true,
+      "target": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-code-design",
+      "resolved": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-code-design"
+    },
+    "/Users/liguangyao/.agents/skills/gy-codecomment": {
+      "is_symlink": true,
+      "target": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-codecomment",
+      "resolved": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-codecomment"
+    },
+    "/Users/liguangyao/.agents/skills/gy-git": {
+      "is_symlink": true,
+      "target": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git",
+      "resolved": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-git"
+    },
+    "/Users/liguangyao/.agents/skills/gy-minimal-change-plan": {
+      "is_symlink": true,
+      "target": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-minimal-change-plan",
+      "resolved": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-minimal-change-plan"
+    },
+    "/Users/liguangyao/.agents/skills/gy-project-review": {
+      "is_symlink": true,
+      "target": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-project-review",
+      "resolved": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-project-review"
+    },
+    "/Users/liguangyao/.agents/skills/gy-release-branch-review": {
+      "is_symlink": true,
+      "target": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-release-branch-review",
+      "resolved": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-release-branch-review"
+    },
+    "/Users/liguangyao/.agents/skills/gy-requirement": {
+      "is_symlink": true,
+      "target": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-requirement",
+      "resolved": "/Users/liguangyao/Desktop/ai/SkillHub/skills/gy-requirement"
+    }
+  },
+  "git_status": " M AGENTS.md\n M CODEX_EXECUTION_PLAN.md\n M apps/api/package.json\n M apps/api/src/app.module.ts\n M apps/api/src/categories/categories.controller.ts\n M apps/api/src/categories/categories.service.ts\n M apps/api/src/dev/dev.controller.ts\n M apps/api/src/seed/seed-data.ts\n M apps/api/src/skills/skills.controller.ts\n M apps/api/src/skills/skills.service.ts\n M apps/api/test/skills.service.spec.ts\n M apps/web/app/globals.css\n M apps/web/features/skills/__tests__/skill-shell.test.tsx\n M apps/web/features/skills/components/skill-detail.tsx\n M apps/web/features/skills/components/skill-preview.tsx\n M apps/web/features/skills/components/skill-shell.tsx\n M apps/web/tests/skills-smoke.spec.ts\n M docs/00-skill-hub-docs-index.md\n M docs/01-product-scope.md\n M docs/02-tech-stack-and-architecture.md\n D docs/03-project-review-skill-spec.md\n M docs/04-frontend-page-design.md\n M docs/05-codex-implementation-plan.md\n M docs/06-questions-and-recommendations.md\n M docs/seed-data.md\n D docs/superpowers/plans/2026-06-29-project-review-skill-implementation.md\n D docs/superpowers/plans/2026-07-13-codecomment-skill.md\n D docs/superpowers/specs/2026-06-29-project-review-skill-design.md\n D docs/superpowers/specs/2026-07-13-codecomment-skill-design.md\n D docs/superpowers/specs/2026-07-20-gy-change-plan-design.md\n M package.json\n M packages/shared/src/index.ts\n M packages/shared/tsconfig.json\n M pnpm-lock.yaml\n D skills/project-review/SKILL.md\n D skills/project-review/agents/openai.yaml\n?? .codex/\n?? apps/api/src/mcp/\n?? apps/api/test/injection-metadata.spec.ts\n?? apps/api/test/workspace-dashboard-client.service.spec.ts\n?? apps/web/app/mcp/\n?? apps/web/features/mcp/\n?? apps/web/features/skills/components/skill-highlights.tsx\n?? docs/03-gy-code-design-skill-spec.md\n?? docs/03-gy-codecomment-skill-spec.md\n?? docs/03-gy-git-skill-spec.md\n?? docs/03-gy-project-review-skill-spec.md\n?? docs/03-gy-release-branch-review-skill-spec.md\n?? docs/03-gy-requirement-skill-spec.md\n?? docs/07-gpt-6-astra-skill-update.md\n?? docs/superpowers/plans/2026-06-29-gy-project-review-skill-implementation.md\n?? docs/superpowers/plans/2026-07-03-workspace-dashboard-mcp.md\n?? docs/superpowers/plans/2026-07-13-gy-codecomment-skill.md\n?? docs/superpowers/plans/2026-07-13-gy-requirement-skill.md\n?? docs/superpowers/plans/2026-07-23-gy-git-fast-path.md\n?? docs/superpowers/plans/2026-08-26-gy-code-design.md\n?? docs/superpowers/plans/2026-09-08-gpt-6-astra-skills.md\n?? docs/superpowers/plans/2026-09-15-gy-git-invocation-latency.md\n?? docs/superpowers/plans/2026-09-15-gy-git-single-run.md\n?? docs/superpowers/specs/2026-06-29-gy-project-review-skill-design.md\n?? docs/superpowers/specs/2026-07-13-gy-codecomment-skill-design.md\n?? docs/superpowers/specs/2026-07-13-gy-requirement-skill-design.md\n?? docs/superpowers/specs/2026-07-23-gy-git-fast-path-design.md\n?? docs/superpowers/specs/2026-08-26-gy-code-design-skill-design.md\n?? packages/shared/src/workspace-dashboard.test.ts\n?? packages/shared/src/workspace-dashboard.ts\n?? packages/workspace-dashboard-mcp/\n?? scripts/\n?? skills/gy-code-design/\n?? skills/gy-codecomment/\n?? skills/gy-git/\n?? skills/gy-minimal-change-plan/\n?? skills/gy-project-review/\n?? skills/gy-release-branch-review/\n?? skills/gy-requirement/\n",
+  "archive_sha256": "0d84eb4569714625dd5b802a90c62be1bdea1f205a22fdb0d08ccb443b0cf52a"
+}

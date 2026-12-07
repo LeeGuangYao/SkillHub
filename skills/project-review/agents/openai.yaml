@@ -1,7 +1,0 @@
-interface:
-  display_name: "Project Review"
-  short_description: "辅助 Codex 重点审查当前项目未提交代码和暂存代码风险"
-  default_prompt: "Use $project-review / @project-review 检查当前项目未提交代码。"
-
-policy:
-  allow_implicit_invocation: true

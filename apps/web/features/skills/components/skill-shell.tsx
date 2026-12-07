@@ -1,6 +1,7 @@
 "use client";
 
-import { ListChecks } from "lucide-react";
+import { ListChecks, PlugZap } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -70,10 +71,14 @@ function SkillShellContent() {
           <span>Skill Hub</span>
         </div>
         <nav className="skill-nav" aria-label="主导航">
-          <span className="skill-nav-item">
+          <Link className="skill-nav-item active" href="/skills">
             <ListChecks size={18} aria-hidden="true" />
             技能
-          </span>
+          </Link>
+          <Link className="skill-nav-item" href="/mcp">
+            <PlugZap size={18} aria-hidden="true" />
+            MCP
+          </Link>
         </nav>
         <div className="skill-workspace">个人工作区</div>
       </aside>

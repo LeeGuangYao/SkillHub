@@ -7,37 +7,79 @@ import type {
 } from "@skillhub/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { seedCategories, seedSkills } from "../../../../api/src/seed/seed-data";
 import { SkillShell } from "../components/skill-shell";
+import { SkillDetail } from "../components/skill-detail";
 
-const categories: ListResponse<SkillCategoryDto> = {
-  items: [{ id: "cat_review", name: "审查", slug: "review", sortOrder: 10 }]
-};
+const categories: ListResponse<SkillCategoryDto> = { items: seedCategories };
 
-const details: SkillDetailDto[] = [
-  {
-    id: "skill_project_review",
-    name: "项目审查",
-    slug: "project-review",
-    summary: "辅助 Codex 重点审查当前项目的未提交代码和暂存代码。",
-    category: categories.items[0]!,
-    status: "ready",
-    version: "1.3.0",
-    source: "manual",
-    updatedAt: "2026-06-30T00:00:00.000Z",
-    usageScenarios: ["提交代码前需要审查当前工作区的未提交代码"],
-    outputSummary: ["结论摘要", "风险和验证点"],
-    notes: ["默认只审查，不自动修改文件"],
-    workflowSteps: [
-      {
-        id: "step-review",
-        sortOrder: 1,
-        title: "审查未提交代码",
-        description: "通过 git diff 聚焦未提交代码和暂存代码"
-      }
-    ],
-    sections: []
+// 使用真实目录保持名称、版本和流程一致；覆盖服务端字段验证页面没有硬编码说明。
+const details: SkillDetailDto[] = seedSkills.map((skill) => {
+  if (skill.slug === "gy-project-review") {
+    return {
+        ...skill,
+        sections: skill.sections.map((section) => {
+          if (section.title === "本地触发方式") {
+            return { ...section, content: "后端返回的调用提示：$gy-project-review 指定文件" };
+          }
+          if (section.title === "本次更新") {
+            return { ...section, content: "后端返回的更新说明：补充新文件审查，保留只读用途。" };
+          }
+          return section;
+        })
+      };
   }
-];
+
+  if (skill.slug === "gy-minimal-change-plan") {
+    return {
+      ...skill,
+      sections: skill.sections.map((section) =>
+        section.title === "本地触发方式"
+          ? { ...section, content: "后端返回的调用提示：$gy-minimal-change-plan，输入 @gy 选择 GY 最小改动方案。" }
+          : section
+      )
+    };
+  }
+
+  if (skill.slug === "gy-prompt-design") {
+    return {
+      ...skill,
+      sections: skill.sections.map((section) => {
+        if (section.title === "本地触发方式") {
+          return { ...section, content: "后端返回的提示词用法：$gy-prompt-design，只评审原文。" };
+        }
+        if (section.title === "调用指令") {
+          return { ...section, content: "$gy-prompt-design 后端提供的提示词示例" };
+        }
+        return section;
+      })
+    };
+  }
+
+  if (skill.slug === "gy-git") {
+    return {
+      ...skill,
+      sections: skill.sections.map((section) => {
+        if (section.title === "调用指令") {
+          return {
+            ...section,
+            content:
+              "$gy-git push merge develop\npython3 /backend-skill/scripts/gy_git.py run --repo /backend-repo --mode push-merge --target develop\npython3 /backend-skill/scripts/gy_git.py execute --review --repo /backend-repo --mode push-merge --target develop --message backend-message --expected-snapshot backend-snapshot"
+          };
+        }
+        if (section.title === "执行与耗时") {
+          return {
+            ...section,
+            content: "后端返回的执行说明：按需审批，脚本耗时与任务总耗时分别理解。"
+          };
+        }
+        return section;
+      })
+    };
+  }
+
+  return skill;
+});
 
 describe("SkillShell", () => {
   beforeEach(() => {
@@ -45,13 +87,38 @@ describe("SkillShell", () => {
     mockFetch();
   });
 
-  it("loads the local project-review skill from the API", async () => {
+  it("loads the local gy-project-review skill from the API", async () => {
     render(<SkillShell />);
 
-    expect(await screen.findByText("项目审查")).toBeInTheDocument();
+    expect(await screen.findByText("GY Project Review")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^选择技能 / })).toHaveLength(8);
 
     const preview = screen.getByTestId("skill-preview");
-    expect(within(preview).getByRole("heading", { name: "项目审查" })).toBeInTheDocument();
+    expect(
+      within(preview).getByRole("heading", { name: "GY Project Review" })
+    ).toBeInTheDocument();
+  });
+
+  it("shows backend invocation and update notes in the skill preview", async () => {
+    render(<SkillShell />);
+
+    const preview = screen.getByTestId("skill-preview");
+    expect(
+      await within(preview).findByText("后端返回的调用提示：$gy-project-review 指定文件")
+    ).toBeInTheDocument();
+    expect(
+      within(preview).getByText("后端返回的更新说明：补充新文件审查，保留只读用途。")
+    ).toBeInTheDocument();
+  });
+
+  it("places backend usage and update notes before detailed workflow without duplicates", async () => {
+    render(<SkillDetail skillId="gy-project-review" />);
+
+    const update = await screen.findByRole("heading", { name: "本次更新" });
+    const workflow = screen.getByRole("heading", { name: "工作流程" });
+    expect(update.compareDocumentPosition(workflow) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getAllByRole("heading", { name: "本地触发方式" })).toHaveLength(1);
+    expect(screen.getAllByText("后端返回的更新说明：补充新文件审查，保留只读用途。")).toHaveLength(1);
   });
 
   it("requests filtered data when keyword and category change", async () => {
@@ -60,22 +127,273 @@ describe("SkillShell", () => {
     render(<SkillShell />);
 
     fireEvent.change(await screen.findByPlaceholderText("搜索技能"), {
-      target: { value: "审查" }
+      target: { value: "GY" }
     });
     fireEvent.click(screen.getByRole("button", { name: "审查" }));
 
     await waitFor(() => {
-      expect(screen.getByText("项目审查")).toBeInTheDocument();
+      expect(screen.getByText("GY Project Review")).toBeInTheDocument();
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      expect.stringContaining("keyword=%E5%AE%A1%E6%9F%A5"),
+      expect.stringContaining("keyword=GY"),
       expect.any(Object)
     );
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining("category=review"),
       expect.any(Object)
     );
+  });
+
+  it("shows the four requirement skills from the API", async () => {
+    render(<SkillShell />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "需求" }));
+
+    await waitFor(() => {
+      expect(screen.getAllByRole("button", { name: /^选择技能 / })).toHaveLength(4);
+    });
+    expect(screen.getByRole("button", { name: "选择技能 GY Code Design" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "选择技能 GY 最小改动方案 · gy-minimal-change-plan" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "选择技能 GY Prompt Design" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "选择技能 GY Test Cases" })).toBeInTheDocument();
+  });
+
+  it("finds manual test cases and shows both example requests in the preview and detail", async () => {
+    const { unmount } = render(<SkillShell />);
+    fireEvent.change(await screen.findByPlaceholderText("搜索技能"), {
+      target: { value: "手工测试用例" }
+    });
+    const row = await screen.findByRole("button", { name: "选择技能 GY Test Cases" });
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /^选择技能 / })).toHaveLength(1));
+    fireEvent.click(row);
+
+    const preview = within(screen.getByTestId("skill-preview"));
+    const link = await preview.findByRole("link", { name: "查看详情" });
+    expect(link).toHaveAttribute("href", "/skills/gy-test-cases");
+    const commands = await preview.findByText(/\$gy-test-cases 针对买新退旧/, { selector: "code" });
+    expect(commands).toHaveTextContent("$gy-test-cases 针对当前改动");
+
+    unmount();
+    render(<SkillDetail skillId="gy-test-cases" />);
+    expect(await screen.findByRole("heading", { level: 1, name: "GY Test Cases" })).toBeInTheDocument();
+    const detailCommands = screen.getByText(/\$gy-test-cases 针对买新退旧/, { selector: "code" });
+    expect(detailCommands.textContent).toBe(commands.textContent);
+  });
+
+  it.each(["Prompt", "提示词", "gy-prompt-design"])(
+    "searches prompt design by %s and shows backend preview content",
+    async (keyword) => {
+      render(<SkillShell />);
+
+      fireEvent.change(await screen.findByPlaceholderText("搜索技能"), {
+        target: { value: keyword }
+      });
+      fireEvent.click(screen.getByRole("button", { name: "需求" }));
+      fireEvent.click(await screen.findByRole("button", { name: "选择技能 GY Prompt Design" }));
+
+      await waitFor(() => {
+        expect(screen.getAllByRole("button", { name: /^选择技能 / })).toHaveLength(1);
+      });
+      const preview = screen.getByTestId("skill-preview");
+      expect(
+        await within(preview).findByText("后端返回的提示词用法：$gy-prompt-design，只评审原文。")
+      ).toBeInTheDocument();
+      expect(within(preview).getByText("$gy-prompt-design 后端提供的提示词示例").tagName).toBe("CODE");
+      expect(within(preview).getByRole("link", { name: "查看详情" })).toHaveAttribute(
+        "href", "/skills/gy-prompt-design"
+      );
+    }
+  );
+
+  it("loads prompt design directly by slug and renders backend usage once", async () => {
+    render(<SkillDetail skillId="gy-prompt-design" />);
+
+    expect(await screen.findByRole("heading", { level: 1, name: "GY Prompt Design" }))
+      .toBeInTheDocument();
+    expect(screen.getAllByText("后端返回的提示词用法：$gy-prompt-design，只评审原文。"))
+      .toHaveLength(1);
+    expect(screen.getByText("$gy-prompt-design 后端提供的提示词示例").tagName).toBe("CODE");
+    expect(vi.mocked(global.fetch)).toHaveBeenCalledWith(
+      expect.stringContaining("/skills/gy-prompt-design"),
+      expect.any(Object)
+    );
+  });
+
+  it("filters the backend-provided GY Code Design skill", async () => {
+    const fetchMock = vi.mocked(global.fetch);
+
+    render(<SkillShell />);
+
+    fireEvent.change(await screen.findByPlaceholderText("搜索技能"), {
+      target: { value: "Code Design" }
+    });
+    fireEvent.click(screen.getByRole("button", { name: "需求" }));
+
+    expect(
+      await screen.findByRole("button", { name: "选择技能 GY Code Design" })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByText("设计文档、Mermaid 图和执行计划分别按业务复杂度与表达需要决定")
+    ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("keyword=Code+Design"),
+      expect.any(Object)
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("category=requirement"),
+      expect.any(Object)
+    );
+  });
+
+  it("searches the renamed minimal change plan and links its new detail route", async () => {
+    render(<SkillShell />);
+
+    fireEvent.change(await screen.findByPlaceholderText("搜索技能"), {
+      target: { value: "gy-minimal-change-plan" }
+    });
+    fireEvent.click(screen.getByRole("button", { name: "需求" }));
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "选择技能 GY 最小改动方案 · gy-minimal-change-plan"
+      })
+    );
+
+    const preview = screen.getByTestId("skill-preview");
+    expect(
+      await within(preview).findByRole("heading", {
+        name: "GY 最小改动方案 · gy-minimal-change-plan"
+      })
+    ).toBeInTheDocument();
+    expect(
+      await within(preview).findByText("后端返回的调用提示：$gy-minimal-change-plan，输入 @gy 选择 GY 最小改动方案。")
+    ).toBeInTheDocument();
+    expect(within(preview).getByRole("link", { name: "查看详情" })).toHaveAttribute(
+      "href", "/skills/gy-minimal-change-plan"
+    );
+  });
+
+  it("loads the minimal change plan detail using its new slug and backend invocation", async () => {
+    render(<SkillDetail skillId="gy-minimal-change-plan" />);
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "GY 最小改动方案 · gy-minimal-change-plan"
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("后端返回的调用提示：$gy-minimal-change-plan，输入 @gy 选择 GY 最小改动方案。")
+    ).toBeInTheDocument();
+    expect(vi.mocked(global.fetch)).toHaveBeenCalledWith(
+      expect.stringContaining("/skills/gy-minimal-change-plan"),
+      expect.any(Object)
+    );
+  });
+
+  it("filters the backend-provided GY Git skill", async () => {
+    const fetchMock = vi.mocked(global.fetch);
+
+    render(<SkillShell />);
+
+    fireEvent.change(await screen.findByPlaceholderText("搜索技能"), {
+      target: { value: "Git" }
+    });
+    fireEvent.click(screen.getByRole("button", { name: "规范" }));
+
+    expect(
+      await screen.findByRole("button", { name: "选择技能 GY Git" })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByText(
+        "普通模式参数解析后只调用一次 run，不执行 preview、语义审查或项目测试"
+      )
+    ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("keyword=Git"),
+      expect.any(Object)
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("category=standard"),
+      expect.any(Object)
+    );
+  });
+
+  it("shows backend command sections as highlighted code in the preview", async () => {
+    render(<SkillShell />);
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: "选择技能 GY Git" })
+    );
+
+    const preview = screen.getByTestId("skill-preview");
+    expect(
+      await within(preview).findByRole("heading", { name: "调用指令" })
+    ).toBeInTheDocument();
+    expect(
+      within(preview).getByText(
+        /python3 \/backend-skill\/scripts\/gy_git\.py run --repo \/backend-repo --mode push-merge --target develop/
+      ).tagName
+    ).toBe("CODE");
+  });
+
+  it("shows a backend command section once before workflow in the detail", async () => {
+    render(<SkillDetail skillId="gy-git" />);
+
+    const commandHeading = await screen.findByRole("heading", {
+      name: "调用指令"
+    });
+    const workflow = screen.getByRole("heading", { name: "工作流程" });
+
+    expect(
+      commandHeading.compareDocumentPosition(workflow) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(screen.getAllByRole("heading", { name: "调用指令" })).toHaveLength(1);
+    expect(
+      screen.getByText(
+        /python3 \/backend-skill\/scripts\/gy_git\.py execute --review --repo \/backend-repo --mode push-merge.*--message backend-message/
+      ).tagName
+    ).toBe("CODE");
+  });
+
+  it("shows backend execution timing guidance as text in the preview", async () => {
+    render(<SkillShell />);
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: "选择技能 GY Git" })
+    );
+
+    const preview = screen.getByTestId("skill-preview");
+    expect(
+      await within(preview).findByRole("heading", { name: "执行与耗时" })
+    ).toBeInTheDocument();
+    expect(
+      within(preview).getAllByRole("heading", { name: "执行与耗时" })
+    ).toHaveLength(1);
+    const content = within(preview).getAllByText(
+      "后端返回的执行说明：按需审批，脚本耗时与任务总耗时分别理解。"
+    );
+    expect(content).toHaveLength(1);
+    expect(content[0]?.tagName).toBe("P");
+  });
+
+  it("shows backend execution timing guidance once before workflow in the detail", async () => {
+    render(<SkillDetail skillId="gy-git" />);
+
+    const execution = await screen.findByRole("heading", { name: "执行与耗时" });
+    const workflow = screen.getByRole("heading", { name: "工作流程" });
+
+    expect(
+      execution.compareDocumentPosition(workflow) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(screen.getAllByRole("heading", { name: "执行与耗时" })).toHaveLength(1);
+    const content = screen.getAllByText(
+      "后端返回的执行说明：按需审批，脚本耗时与任务总耗时分别理解。"
+    );
+    expect(content).toHaveLength(1);
+    expect(content[0]?.tagName).toBe("P");
   });
 
   it("shows an empty state when the API returns no skills", async () => {
@@ -114,10 +432,12 @@ function mockFetch(options: { skills?: SkillDetailDto[]; failSkills?: boolean } 
           return jsonResponse({ message: "failed" }, false);
         }
 
-        const keyword = url.searchParams.get("keyword")?.trim() ?? "";
-        const category = url.searchParams.get("category")?.trim() ?? "";
+        const keyword = url.searchParams.get("keyword")?.trim().toLowerCase() ?? "";
+        const category = url.searchParams.get("category")?.trim().toLowerCase() ?? "";
         const items = skills
-          .filter((skill) => !keyword || skill.name.includes(keyword))
+          .filter((skill) => !keyword || [
+            skill.name, skill.slug, skill.summary, skill.category.name, skill.category.slug
+          ].some((value) => value.toLowerCase().includes(keyword)))
           .filter((skill) => !category || skill.category.slug === category)
           .map(toListItem);
 

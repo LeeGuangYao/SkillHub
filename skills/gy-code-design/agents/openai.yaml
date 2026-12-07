@@ -1,0 +1,7 @@
+interface:
+  display_name: "GY Code Design"
+  short_description: "澄清需求、范围与验收，所有改动先给方案，等用户明确确认后再实施"
+  default_prompt: "使用 $gy-code-design 澄清需求、范围和验收，先给我具体方案，等我明确确认该方案后再实施。"
+
+policy:
+  allow_implicit_invocation: false

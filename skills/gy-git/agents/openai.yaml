@@ -1,0 +1,7 @@
+interface:
+  display_name: "GY Git"
+  short_description: "commit 仅提交｜push 提交并推送｜push merge <分支> 合并｜codereview 审查"
+  default_prompt: "使用 $gy-git；无操作仅帮助。纯 Git 按项目例外只读适用 AGENTS 与主入口，按已知权限执行一次 run，等待窗口 30 秒；追加 codereview 才预览审查。"
+
+policy:
+  allow_implicit_invocation: false

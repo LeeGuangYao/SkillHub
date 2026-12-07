@@ -1,0 +1,7 @@
+interface:
+  display_name: "GY 最小改动方案 · gy-minimal-change-plan"
+  short_description: "基于现有代码列出改动文件和关键代码，等待用户确认后实施并定向验证"
+  default_prompt: "使用 $gy-minimal-change-plan 分析本次需求，先给出改动文件和关键代码；等我后续回复“同意”或“执行”后再修改。"
+
+policy:
+  allow_implicit_invocation: false
